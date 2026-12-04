@@ -519,11 +519,11 @@
 
   <!-- ==================== 30-SECOND ANALYTICAL LAYER (ROW 1) ==================== -->
   <section class="grid-2">
-    <!-- VISUAL 1: Stephen Few Bullet Chart -->
+    <!-- VISUAL 1: Goal Progress Bullet Chart -->
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-eyebrow">Goal Progress · Bullet Chart (Few, 2006)</div>
+          <div class="card-eyebrow">Goal Progress · Bullet Chart</div>
           <h2 class="card-title">RUN2 Clears Both Efficiency (&ge;30%) and Quality Gates</h2>
           <p class="card-sub">Performance bands: 0–30% Below Target · 30–60% Meets · 60–100% Exceeds</p>
         </div>
@@ -554,7 +554,7 @@
   <section class="card">
     <div class="card-header">
       <div>
-        <div class="card-eyebrow">Pair-by-Pair Comparison · Connected Dumbbell Chart (Cleveland &amp; McGill Rank 1)</div>
+        <div class="card-eyebrow">Pair-by-Pair Comparison · Connected Dumbbell Chart</div>
         <h2 class="card-title">Every Matched Pair Was Faster With CAPE — Largest Gains on Uncovered Boundary Gaps</h2>
         <p class="card-sub">Common zero-based scale (0–300s). Hover any row for exact sources, scores, and baseline transparency.</p>
       </div>
@@ -735,7 +735,7 @@ function getVisiblePairs() {
   return filtered;
 }
 
-/* ---------- VISUAL 1: Stephen Few Bullet Chart ---------- */
+/* ---------- VISUAL 1: Bullet Chart ---------- */
 function renderBullet() {
   const isDark = document.documentElement.classList.contains("dark");
   const band1 = isDark ? "#1e293b" : "#e2e8f0";
@@ -831,7 +831,7 @@ function renderWaterfall() {
   document.getElementById("waterfallChart").innerHTML = svg;
 }
 
-/* ---------- VISUAL 3: Cleveland & McGill Rank-1 Connected Dumbbell ---------- */
+/* ---------- VISUAL 3: Connected Dumbbell Chart ---------- */
 function renderDumbbell() {
   const data = getVisiblePairs();
   const W = 1120, left = 290, right = 138, chartW = W - left - right, rowH = 40, topPad = 24, botPad = 32;
