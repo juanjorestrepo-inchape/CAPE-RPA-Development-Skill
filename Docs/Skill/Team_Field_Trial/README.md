@@ -4,9 +4,10 @@ Everything needed to run the **15-minute RPA Team Field Trial** lives in this si
 
 | File | What It Is | Who Uses It |
 | :--- | :--- | :--- |
-| [`CAPE_Team_Field_Trial_Guide_v0.1.docx`](CAPE_Team_Field_Trial_Guide_v0.1.docx) | **Word Guide (Read & Pick Scenarios)** — Easy 4-step instructions and realistic multi-turn prompts (`FT-00`–`FT-05`). | Share with teammates via Teams or SharePoint as the test guide. |
-| [`Team_Field_Trial_Evidence_Log.xlsx`](Team_Field_Trial_Evidence_Log.xlsx) | **Shared Excel Log (Best Way to Collect Feedback)** — 3 tabs: **`Evidence_Log`** (Teal cols `A–J` for teammates, Navy cols `K–R` for coordinator), **`Summary_M_B4`** (live KPI formulas), and **`How_To_Fill`** (column-by-column guide). | Upload to Teams/SharePoint so everyone fills 1 row directly in the Teal columns (`A–J`). |
-| [`Team_Field_Trial_Evidence_Log.csv`](Team_Field_Trial_Evidence_Log.csv) | **Plain CSV Mirror** — Raw text version matching the exact same `A–R` column order for Git diffs and scripts. | Scripts / Git version tracking. |
+| [`CAPE_Team_Field_Trial_Results_2026-12-04.md`](CAPE_Team_Field_Trial_Results_2026-12-04.md) | **Completed Results & `M-B4` Audit Report (`PASS`)** — Full summary of 14 valid sessions across 3 independent RPA developers, qualitative takeaways, and `PLAT-07` transcript evidence. | Sponsor (Nikko Gonzales) & CoE review. |
+| [`Team_Field_Trial_Evidence_Log.xlsx`](Team_Field_Trial_Evidence_Log.xlsx) | **Audited Excel Workbook (`M-B4 PASS`)** — 3 tabs: **`Evidence_Log`** (14 audited sessions `FT-S01`–`FT-S14`), **`Summary_M_B4`** (`PASS — M-B4 TARGET MET`), and **`How_To_Fill`**. | Coordinator, teammates, and leadership audit. |
+| [`Team_Field_Trial_Evidence_Log.csv`](Team_Field_Trial_Evidence_Log.csv) | **Plain CSV Mirror** — Exact 14-row audited dataset for Git diffs and automated scripts. | Scripts / Git version tracking. |
+| [`CAPE_Team_Field_Trial_Guide_v0.1.docx`](CAPE_Team_Field_Trial_Guide_v0.1.docx) | **Word Guide (Read & Pick Scenarios)** — Easy 4-step instructions and realistic multi-turn prompts (`FT-00`–`FT-05`). | Shared with teammates during the trial. |
 | [`CAPE_Team_Field_Trial_Guide_v0.1.md`](CAPE_Team_Field_Trial_Guide_v0.1.md) | **Markdown Source** — Exact GitHub-readable version of the Word guide. | Reviewers / GitHub browsing. |
 
 ---

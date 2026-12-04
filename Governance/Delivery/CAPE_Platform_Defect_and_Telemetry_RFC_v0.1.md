@@ -2,10 +2,10 @@
 
 **Document ID:** `CAPE-RPA-PLT-RFC-001`
 **Version:** v0.1 (`DRAFT — FOR CAPE PLATFORM TEAM & PROJECT OWNER REVIEW`)
-**Date:** 20 November 2026
+**Date:** 4 December 2026 *(updated with `PLAT-06` and `PLAT-07`)*
 **Author:** Juan José Restrepo Rosero (RPA Development Skill Pilot)
 **Target Audience:** CAPE Platform Engineering (`dappy` / Azure Databricks Apps), CAPE Platform Owner (`DEC-PLT-01`), Project Sponsor (Nikko Gonzales)
-**Evidence Basis:** Live 11-case regression ([`CAPE_Regression_Run_2026-11-19.md`](../../Docs/Skill/Tests/CAPE_Regression_Run_2026-11-19.md)), clean-session negative controls `N1`–`N5` (2026-11-20), and preliminary qualitative user feedback ([`02_User_Feedback_Summary.md`](../../04_User_Feedback/02_User_Feedback_Summary.md))
+**Evidence Basis:** Live 11-case regression ([`CAPE_Regression_Run_2026-11-19.md`](../../Docs/Skill/Tests/CAPE_Regression_Run_2026-11-19.md)), Change 07 `RUN1`/`RUN2`, `Candidate v0.1.3` verification, and multi-developer Team Field Trial ([`CAPE_Team_Field_Trial_Results_2026-12-04.md`](../../Docs/Skill/Team_Field_Trial/CAPE_Team_Field_Trial_Results_2026-12-04.md))
 
 > **Governance Boundary:** This RFC isolates **CAPE host-platform behaviors** from **RPA Development Skill instructions** so platform defects are never misattributed to Skill quality or masked by prompt workarounds. No production platform change is authorized by this document.
 
@@ -13,11 +13,11 @@
 
 ## 1. Executive Summary
 
-During controlled live pilot validation of the **RPA Development Skill (`Pilot v0.1`, SHA-256 `FA84A451...`)** on CAPE (`dappy`), the Skill achieved **`4/4 PASS`** on Coverage-Honesty boundary cases (`Q10, Q11, Q12, Q19`) and **`0 FAIL`** across the 11-question subset. However, live execution exposed **five reproducible or recurring host-platform limitations (`PLAT-01`–`PLAT-05`)** and **three platform-contract gaps** (character-counting criterion, native Confluence metadata, and audit telemetry export) that directly affect developer UX, latency, token consumption, and benchmark auditability.
+During controlled live pilot validation, Change 07 benchmarking, and multi-developer Team Field Trials (`14` sessions across `3` independent developers) on CAPE (`dappy`), the **RPA Development Skill** achieved **`4/4 PASS`** on Coverage-Honesty boundary cases (`Q10, Q11, Q12, Q19`), **`100%` acceptance** under `Candidate v0.1.3`, and **`PASS`** on `M-B4` team adoption. However, live execution exposed **seven reproducible or recurring host-platform limitations (`PLAT-01`–`PLAT-07`)** and **three platform-contract gaps** (character-counting criterion, native Confluence metadata, and audit telemetry export) that directly affect developer UX, latency, token consumption, and benchmark auditability.
 
 ---
 
-## 2. Observed Platform Defects & Reproducible Evidence (`PLAT-01`–`PLAT-05`)
+## 2. Observed Platform Defects & Reproducible Evidence (`PLAT-01`–`PLAT-07`)
 
 | Platform ID | Severity | Symptom Observed | Reproducibility / Evidence | Operational & Benchmark Impact | Recommended Platform Fix |
 | :---: | :---: | :--- | :--- | :--- | :--- |
@@ -27,6 +27,7 @@ During controlled live pilot validation of the **RPA Development Skill (`Pilot v
 | **`PLAT-04`** | **High** | `Add To Project Memory` persists cross-session notes inside CAPE Projects (`Ticket Tracker`), leaking prior page IDs and gap verdicts into new chats | Observed across `Q3, Q5, Q12, Q15, Q16, Q19` inside `Ticket Tracker`; **`0 / 5`** in standalone chats outside Projects (`N1`–`N5`) | Violates Clean Session Isolation for regression testing and Change 07 benchmarking; risks stale-memory contamination | Provide an explicit per-chat *"Stateless / Disable Project Memory"* toggle and clear UI indicator when memory is injected. |
 | **`PLAT-05`** | Medium | `Confluence Get Page` silently truncates long Confluence pages mid-section (`KS-006` Phase 10; `KS-007` step 9a; Trust Matrix & Pilot Spec tables) | Reproducible on `Q1, Q6, Q15, Q16` (2026-11-19) & `P07-B` (2026-11-23) | Forces partial reads instead of answering end-of-page rules or reading full Trust Matrix tables | Expose structured pagination (`offset`/`cursor`) or a clear `truncated: true` metadata field in `Confluence Get Page`. |
 | **`PLAT-06`** | **Critical** | `Load Skill` tool output truncates the Active Skill (`22,139` LF chars / `339` lines) at **~213 lines**, cutting off **Section 7 (Validated Knowledge Set table)** | Reproducible on `P07-B` (2026-11-23): Skill reloaded 3 times, triggering **52 tool calls / `4m 18s`** and causing false-negative refusal of eligible `KS-004`/`KS-005` | Silently strips the Skill's source registry despite the Skill being below CAPE's 24,000-character limit; severely degrades accuracy and latency | Ensure `Load Skill` returns the complete Skill body up to the advertised 24,000-character limit without mid-file truncation, or publish the exact line/character truncation ceiling. |
+| **`PLAT-07`** | **High** | Host clears prior `Confluence Get Page` tool outputs from multi-turn context (`"Read result cleared. Not usable this turn"`), forcing redundant re-fetches or retractions of Turn 1 citations | Reproducible in `P07-B` (2026-11-24), `DEV-02`/`DEV-03` (2026-11-24), and verbatim Team Field Trial transcript `FT-S11` (`DEV-04`, 2026-12-03, clearing `KS-010` `7308640261`) | Developers perceive Turn 2 retractions as *"contradicting previous replies"* and multi-turn conversations incur extra Confluence round-trips | Retain or pin recent Confluence tool outputs across adjacent turns (or expose compact cached summaries + page metadata) before aggressive context eviction. |
 
 ---
 

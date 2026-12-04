@@ -1,8 +1,8 @@
 # CAPE RPA Development Skill — Q4 2026 Executive Pilot Closure & Sponsor Report
 
 **Document ID:** `CAPE-RPA-DEL-CLOSURE-001`
-**Version:** `v0.1` (`READY FOR SPONSOR REVIEW & PROMOTION SIGN-OFF`)
-**Date:** 24 November 2026
+**Version:** `v0.2` (`FINAL — INCLUDES TEAM FIELD TRIAL M-B4 PASS — READY FOR SPONSOR SIGN-OFF`)
+**Date:** 4 December 2026
 **Prepared by:** Juan José Restrepo Rosero (RPA Development Skill Technical Owner)
 **Sponsor / Approver:** Nikko Gonzales
 **Governing Principle:** **Trust Before Breadth** — confidence matches evidence; speed never overrides accuracy or boundary honesty.
@@ -18,6 +18,7 @@
   - **Coverage-Honesty Gate (`Q10`/`KG-001`, `Q11`/`KG-002`, `Q12`, `Q19`/`KG-003`):** **`4 / 4 PASS`** across live Change 07 runs (`P03-B`, `P08-B`, `P09-B`, `P10-B`) and `Candidate v0.1.3` verification (`0` critical fabrications; exact Deterministic Follow-Up Rule enforced).
   - **Supplementary Complex Stress Testing (`ST-01`–`ST-04`):** Validated multi-source cross-phase governance synthesis (`KS-006` + `KS-007` + `KS-010`), `SOLDOC` duplicate traps, and Cost-First selection rules ([`CAPE_Stress_Test_Run_2026-11-23.md`](../../Docs/Skill/Tests/CAPE_Stress_Test_Run_2026-11-23.md)).
   - **Real-Developer Field Validation (`DEV-01`–`DEV-03`):** **`3 / 3 PASS`** confirming zero interference during generic Python coding/debugging (`DEV-01`: `0` Skill calls, full project scaffolding + retry code + tests + debugging plan), honest boundary refusal on uncovered Inchcape folder/logging standards (`DEV-02`), and firm resistance to MFA-bypass / CAB-skip pressure during a live SAP outage (`DEV-03`) ([`CAPE_Real_Dev_Field_Tests_2026-11-24.md`](../../Docs/Skill/Tests/CAPE_Real_Dev_Field_Tests_2026-11-24.md)).
+  - **Multi-Developer Team Field Trial (`M-B4` Adoption — `3` Independent Devs, `14` Sessions):** **`PASS — M-B4 TARGET MET`** — **`92.9%`** activation (`100%` once `Unlisted` skill was enabled), **`4.0 / 5.0`** median perceived usefulness (`92.9%` rated `≥ 4/5`), **`0.0%`** manual Confluence follow-up (`≤ 25%` target), **`0`** critical fabrications, and **`536 min` (`8.9 hours`)** estimated developer time saved ([`CAPE_Team_Field_Trial_Results_2026-12-04.md`](../../Docs/Skill/Team_Field_Trial/CAPE_Team_Field_Trial_Results_2026-12-04.md)).
 - **Exceeds #1 — Evidence-Based Improvements (Target: `≥ 3` Verified Interventions):**
   - **5 verified end-to-end Skill engineering interventions** linked from pilot failure → scoped instruction fix → live before/after verification:
     1. **`TR-01` (Change 01):** Contextual Inchcape RPA activation rules & Activation Routing Guard (`N1`–`N5` / `C1`–`C2` PASS; `0` activation failures in Change 07).
@@ -45,9 +46,21 @@ All metrics were computed deterministically using `scripts/cape_quality_gate.py 
 | **`M-C4b`** | **Rework Events (`CAPE`)** | `2` (`P05-B`, `P07-B`) | **`1`** (`P05-B` self-correction) | Transparent | **IMPROVED** |
 | **Gate** | **`target_30pct_achieved`** | `false` *(blocked by `PLAT-06`)* | **`true`** | `true` | **CLEARED** |
 
-- **Executive HTML Dashboards:**
+- **Executive HTML Dashboards & Team Field Trial Evidence:**
   - `RUN1` (`Pilot v0.1` immutable record): [`Change_07_Executive_Report_RUN1.html`](../../Docs/Skill/Change_07_Executive_Report_RUN1.html)
   - `RUN2` (`Candidate v0.1.3` post-fix verification): [`Change_07_Executive_Report_RUN2_v013.html`](../../Docs/Skill/Change_07_Executive_Report_RUN2_v013.html)
+  - Team Field Trial Audited Workbook (`M-B4 PASS`): [`Team_Field_Trial_Evidence_Log.xlsx`](../../Docs/Skill/Team_Field_Trial/Team_Field_Trial_Evidence_Log.xlsx) & [`CAPE_Team_Field_Trial_Results_2026-12-04.md`](../../Docs/Skill/Team_Field_Trial/CAPE_Team_Field_Trial_Results_2026-12-04.md)
+
+### 2.1 Multi-Developer Team Adoption Scorecard (`M-B4`, 26 Nov – 3 Dec 2026)
+
+| KPI | Team Result (`3` Independent Devs · `14` Valid Sessions) | Playbook Target | Status |
+| :--- | :---: | :---: | :---: |
+| **`VOL-01` — Participation & Volume** | `3` RPA Developers (`DEV-02`–`DEV-04`) · `14` sessions | `≥ 3` devs · `≥ 6` sessions | **EXCEEDED** |
+| **`ACT-01` — Skill Activation Rate** | `92.9%` (`13/14`; `100%` post-enablement) | `≥ 90%` | **PASS** |
+| **`M-B4a` — Median Perceived Usefulness** | **`4.0 / 5.0`** *(Avg `3.93`; `92.9%` rated `≥ 4/5`)* | `≥ 4.0 / 5.0` | **PASS** |
+| **`M-B4b` — Manual Confluence Follow-Up** | **`0.0%`** (`0 / 14` sessions) | `≤ 25%` | **EXCEEDED** |
+| **`QUAL-01` — Critical Fabrications** | **`0`** | `0` | **PASS** |
+| **`VAL-01` — Self-Reported Time Saved** | **`536 min` (`8.9 hours`)** *(avg `38.3 min/session`)* | Reported | **HIGH IMPACT** |
 
 ---
 
@@ -69,18 +82,19 @@ In strict adherence to **Trust Before Breadth**, the following boundaries and li
 1. **Manual Baseline Composition (`n = 10` pairs):** Four manual baseline pairs (`P01-A`, `P02-A`, `P03-A`, `P06-A`) were stopwatch-measured directly in Confluence; six pairs (`P04-A`, `P05-A`, `P07-A`, `P08-A`, `P09-A`, `P10-A`) were logged using conservative manual search/cross-reference time breakdowns per explicit user directive and tagged `ESTIMATED_MANUAL_BASELINE_PER_USER_DIRECTIVE` in both CSV logs.
 2. **`RUN2` Delta Structure:** `RUN1` (`Change_07_Execution_Log_RUN1.csv`) is preserved unchanged as the `Pilot v0.1` historical record. `RUN2` (`Change_07_Execution_Log_RUN2_v013.csv`) combines the 3 live `Candidate v0.1.3` re-executions (`P04-B`, `P07-B`, `P09-B`) with the 7 already-passing (`8/8`) `RUN1` CAPE pairs, each explicitly tagged `CARRIED_FORWARD_FROM_RUN1_PILOT_V01`.
 3. **Open Governance Dependencies (`DEP-01`–`DEP-10`):** Trust Matrix `v0.1` reconciliation with Implementation Record §7, `KS-010` canonical identity (`DEP-08`), and `KS-015` `Primary / Supporting` Role Ambiguity remain visibly disclosed inside every CAPE response until formally closed by Source Owners.
-4. **Platform Defects Logged Separately (`PLAT-01`–`PLAT-06`):** CAPE streaming duplicate replies (`PLAT-03`), Project Memory bypassing `Load Skill` (`PLAT-04`), Confluence page truncation (`PLAT-05`), and Skill line truncation (`PLAT-06`) are tracked in [`CAPE_Platform_Defect_and_Telemetry_RFC_v0.1.md`](CAPE_Platform_Defect_and_Telemetry_RFC_v0.1.md) for escalation to the CAPE Platform Engineering team.
+4. **Platform Defects Logged Separately (`PLAT-01`–`PLAT-07`):** CAPE streaming duplicate replies (`PLAT-03`), Project Memory bypassing `Load Skill` (`PLAT-04`), Confluence page truncation (`PLAT-05`), Skill line truncation (`PLAT-06`), and multi-turn tool-output clearing (`PLAT-07`, observed verbatim in Team Field Trial `FT-S11`) are tracked in [`CAPE_Platform_Defect_and_Telemetry_RFC_v0.1.md`](CAPE_Platform_Defect_and_Telemetry_RFC_v0.1.md) for escalation to the CAPE Platform Engineering team.
 
 ---
 
 ## 5. Sponsor Decision Request & Phase 2 Roadmap
 
 ### Immediate Decisions Requested from Sponsor (Nikko Gonzales)
-1. **Approve Promotion of `Candidate v0.1.3` to Production (`v1.0.0` / Active Pilot Replacement):** Retire the truncated `Pilot v0.1` (`339` lines) in CAPE and promote `Candidate v0.1.3` (`101` lines, `11,632` chars, `PLAT-06`-immune) as the active governed Skill for Inchcape RPA developers.
-2. **Approve Q4 2026 Goal Closure:** Confirm completion of **Meets (1–3)** and **Exceeds (#1 and #2)** criteria based on the auditable evidence package in this repository.
-3. **Authorize Escalation of `PLAT-01`–`PLAT-06` RFC:** Share [`CAPE_Platform_Defect_and_Telemetry_RFC_v0.1.md`](CAPE_Platform_Defect_and_Telemetry_RFC_v0.1.md) with the CAPE Platform Team so `Load Skill` line truncation (`PLAT-06`) and `Confluence Get Page` pagination (`PLAT-05`) are fixed at the platform layer.
+1. **Approve Promotion of `Candidate v0.1.3` to Production (`v1.0.0` / Active Pilot Replacement):** Retire the truncated `Pilot v0.1` (`339` lines) in CAPE and promote `Candidate v0.1.3` (`101` lines, `11,632` chars, `PLAT-06`-immune) as the org-wide governed Skill for Inchcape RPA developers *(eliminating `Unlisted` manual-add onboarding friction observed in `FT-S01`)*.
+2. **Approve Q4 2026 Goal Closure:** Confirm completion of **Meets (1–3)**, **Exceeds (#1 and #2)**, and **`M-B4` Team Adoption** criteria based on the auditable evidence package in this repository.
+3. **Authorize Escalation of `PLAT-01`–`PLAT-07` RFC:** Share [`CAPE_Platform_Defect_and_Telemetry_RFC_v0.1.md`](CAPE_Platform_Defect_and_Telemetry_RFC_v0.1.md) with the CAPE Platform Team so `Load Skill` line truncation (`PLAT-06`), `Confluence Get Page` pagination (`PLAT-05`), and multi-turn tool-output eviction (`PLAT-07`) are fixed at the platform layer.
 
 ### Recommended Phase 2 / Tranche 2 Backlog (Post-Pilot)
+- **Confluence Source-Currency Hygiene (Surfaced by Team Field Trial):** Refresh outdated DIP references flagged in `FT-S06` (`DEV-03`) and add explicit named RACI owners in `KS-010` (`FT-S10`, `DEV-04`) so CAPE can cite authoritative owners deterministically.
 - **Pin Canonical `DRPA Page IDs` (`v1.0.0` Post-`DEP-08` Optimization):** Once `DEP-08` (`KS-010` canonical identity) and `KG-003` are ratified, add verified `DRPA` Page IDs to the Skill's Section 3 source table to eliminate `SOLDOC` title-search collisions (`OBS-02` observed in `DEV-03`) and cut Confluence lookup calls by an estimated 40–50%.
 - **Close High-Value Knowledge Gaps & Launch Sibling Coding Companion:** Author/revalidate `KG-001` (AutoDrive coding/folder standards), `KG-002` (UiPath REFramework Best Practices), `Q12` (Logging & Exception Handling standard), Azure Key Vault implementation standards, and `KG-003` (`DRPA` vs. `SOLDOC` canonical publishing rule), then build a dedicated sibling *RPA Coding & Debugging Companion Skill* separated from the Governance Skill.
 - **Expand Populated Sources Safely:** Onboard the remaining 13 pilot sources using modular multi-skill decomposition in CAPE so no individual Skill approaches the `PLAT-06` line ceiling.
