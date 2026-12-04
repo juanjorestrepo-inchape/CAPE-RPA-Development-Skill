@@ -26,22 +26,33 @@ We tested whether the **CAPE RPA Development Skill** helps Inchcape RPA develope
 The companion HTML dashboard ([`Change_07_Executive_Report_RUN2_v013.html`](Change_07_Executive_Report_RUN2_v013.html)) follows the **3–30–300 executive design rule**: the top strip gives the answer in 3 seconds, the four charts explain *why* in 30 seconds, and the bottom audit table provides full row-level proof.
 
 ### Chart 1 — Goal Progress Bullet Chart (*Did We Beat the 30% Target Without Cutting Corners?*)
+
+![Goal Progress Bullet Chart](Charts/01_bullet_goal_progress.png)
+
 - **What it shows:** Compares our two benchmark runs (`RUN1` vs. `RUN2`) against the **30% Q4 target line** across three performance bands (*0–30% Below Target*, *30–60% Meets*, *60–100% Exceeds*).
 - **Key takeaway:**
   - `RUN1 (Pilot v0.1)` already reached **63.8%** time reduction, **but we intentionally marked it GATED** because one pair (`P07-B`) failed quality acceptance (`90%` vs. `100%` baseline).
   - After fixing the root cause in **`Candidate v0.1.3`**, `RUN2` reached **74.0% total** and **78.7% median** reduction with **100% acceptance**, officially clearing `target_30pct_achieved: true`.
 
 ### Chart 2 — Waterfall Bridge (*Where Did the 1,354 Seconds of Time Savings Come From?*)
+
+![Active Time Waterfall Bridge](Charts/02_waterfall_active_time_bridge.png)
+
 - **What it shows:** Breaks down the journey from **1,831s** (manual Confluence baseline) down to **477s** (final CAPE RUN2) in two clear steps:
   1. **Base CAPE Adoption (`RUN1`, `-1,168s`):** Moving from manual Confluence search/cross-referencing to the governed RPA Skill cut active time by nearly two-thirds immediately.
   2. **The `PLAT-06` Engineering Fix (`Candidate v0.1.3`, `-186s`):** Fixing a hidden CAPE platform truncation bug removed another 3+ minutes of wasted tool calls — almost all on `P07-B` (`-181s`) — while simultaneously fixing the only quality failure.
 
 ### Chart 3 — Pair-by-Pair Connected Dumbbell Chart (*Did CAPE Help Across Every Type of Question?*)
+
+![Pair-by-Pair Connected Dumbbell Chart](Charts/03_dumbbell_pair_comparison.png)
+
 - **What it shows:** Each horizontal row represents one matched developer task (`P01` through `P10`) on the exact same `0–300s` scale. The grey dot is manual Confluence time (`NO_CAPE`), the blue dot is CAPE time (`CAPE`), and the shaded bar between them is the exact time saved.
 - **How to explore it:** Use the top-right buttons to filter by **Populated Sources (6)** vs. **Boundary Gaps (4)**, sort by **Time Saved / % Delta / P01–P10**, and hover over any row to inspect exact cited sources, quality scores, and reviewer notes.
 - **Key takeaway:** **10 out of 10 pairs were faster with CAPE**, ranging from **-29.0%** on a simple single-page lookup (`P02`, CAPTCHA/MFA) up to **-87.0%** on boundary-honesty checks (`P08`, Stale UiPath Best Practices).
 
 ### Chart 4 — Strategic Segment Split (*Where Is the Highest Developer ROI?*)
+
+![Strategic Segment Split & PLAT-06 Impact](Charts/04_segment_and_plat06_impact.png)
 - **What it shows:** Separates the 10 pairs into two real-world developer situations:
 
 | Question Category | Pairs | Manual (`NO_CAPE`) | `CAPE (RUN2)` | Time Saved | Reduction |
@@ -72,6 +83,8 @@ During `RUN1`, pair `P07-B` (*RPA Architecture Security & Functional controls + 
 
 ## 4. Independent Team Field Trial (`M-B4` Adoption — Beyond Lab Benchmarks)
 
+![Independent Team Field Trial M-B4 Results](Charts/05_team_field_trial_mb4.png)
+
 To confirm the Skill works in messy, multi-turn daily conversations (not just controlled benchmarks), **3 independent Inchcape RPA Developers** (`DEV-02`, `DEV-03`, `DEV-04`) tested `Candidate v0.1.3` across **14 real multi-turn sessions** between 26 November and 3 December 2026:
 
 - **Activation Rate:** **`92.9%` (`13/14`)** — and **`100%` (`13/13`)** once the `Unlisted` Skill was manually added (`FT-S01` surfaced a simple onboarding UX friction that disappears when promoted org-wide).
@@ -89,7 +102,7 @@ To confirm the Skill works in messy, multi-turn daily conversations (not just co
 
 To keep leadership decisions grounded in verified evidence, four caveats are disclosed alongside every chart:
 
-1. **Stopwatch-Only Sensitivity Check (`n = 4` pairs):** Four manual baselines (`P01`, `P02`, `P03`, `P06`) were stopwatch-timed directly in Confluence; six (`P04`, `P05`, `P07`–`P10`) used conservative manual time breakdowns per user directive (tagged `ESTIMATED_MANUAL_BASELINE_PER_USER_DIRECTIVE`). Restricting strictly to the **4 stopwatch-measured pairs alone** still yields **`67.9%` time reduction** (`591s → 190s`) — more than double the 30% goal.
+1. **Stopwatch-Only Sensitivity Check (`n = 4` pairs):** Four manual baselines (`P01`, `P02`, `P03`, `P06`) were stopwatch-timed directly in Confluence; six (`P04`, `P05`, `P07`–`P10`) used conservative manual time breakdowns per user directive (tagged `ESTIMATED_MANUAL_BASELINE_PER_USER_DIRECTIVE`). Restricting strictly to the **4 stopwatch-measured pairs alone** still yields **`73.3%` time reduction** (`591s → 158s`) — more than double the 30% goal.
 2. **Delta Verification Structure (`RUN2`):** `RUN1` remains untouched as the `Pilot v0.1` record. `RUN2` combines the 3 live `Candidate v0.1.3` re-verifications (`P04-B`, `P07-B`, `P09-B`) with 7 already-passing (`8/8`) `RUN1` pairs explicitly marked as carried forward.
 3. **Provisional Knowledge Boundaries (`DEP-01`–`DEP-10`):** All 7 populated pilot sources remain transparently disclosed as `Provisional` until Source Owners formally ratify canonical `KS-010` identity (`DEP-08`) and `KS-015` Role Ambiguity.
 4. **Platform vs. Skill Separation (`PLAT-01`–`PLAT-07`):** Host issues (truncation, duplicate streaming replies, multi-turn context clearing) are logged separately for CAPE Platform Engineering rather than masked inside Skill prose.
