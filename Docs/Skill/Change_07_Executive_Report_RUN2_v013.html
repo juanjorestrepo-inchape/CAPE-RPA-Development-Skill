@@ -2,87 +2,972 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>CAPE RPA Skill — Change 07 Efficiency Report</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAPE RPA Skill — Change 07 Executive Dashboard (RUN2 · Candidate v0.1.3)</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 24px; color: #1e293b; background: #f8fafc; }
-  .container { max-width: 1080px; margin: 0 auto; background: #ffffff; padding: 28px; border-radius: 12px; box-shadow: 0 2px 12px rgba(15,23,42,0.08); }
-  h1 { margin: 0 0 6px 0; font-size: 22px; }
-  .subtitle { color: #475569; margin: 0 0 18px 0; font-size: 13px; }
-  .badge { display: inline-block; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 18px; }
-  .badge-pass { background: #dcfce7; color: #166534; }
-  .badge-warn { background: #fef3c7; color: #92400e; }
-  .badge-neutral { background: #e2e8f0; color: #334155; }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
-  .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; }
-  .card-label { font-size: 11px; text-transform: uppercase; color: #64748b; letter-spacing: 0.04em; }
-  .card-value { font-size: 22px; font-weight: 700; margin-top: 4px; color: #0f172a; }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
-  .panel { border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; }
-  .panel h2 { font-size: 14px; margin: 0 0 10px 0; color: #0f172a; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { border-bottom: 1px solid #e2e8f0; padding: 10px 8px; text-align: left; vertical-align: middle; }
-  th { background: #f1f5f9; font-size: 12px; color: #334155; }
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --ink: #0f172a;
+    --ink-secondary: #334155;
+    --ink-muted: #64748b;
+    --navy: #0f2747;
+    --teal: #0d6e8a;
+    --teal-bright: #0284c7;
+    --teal-soft: #e0f2fe;
+    --baseline: #94a3b8;
+    --baseline-dark: #475569;
+    --emerald: #059669;
+    --emerald-bg: #dcfce7;
+    --emerald-ink: #065f46;
+    --amber: #d97706;
+    --amber-bg: #fef3c7;
+    --amber-ink: #92400e;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.05);
+    --radius: 12px;
+  }
+
+  html.dark {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-subtle: #1e293b;
+    --border: #1f2937;
+    --border-strong: #334155;
+    --ink: #f8fafc;
+    --ink-secondary: #cbd5e1;
+    --ink-muted: #94a3b8;
+    --navy: #38bdf8;
+    --teal: #38bdf8;
+    --teal-bright: #0ea5e9;
+    --teal-soft: rgba(14, 165, 233, 0.16);
+    --baseline: #64748b;
+    --baseline-dark: #94a3b8;
+    --emerald: #34d399;
+    --emerald-bg: rgba(16, 185, 129, 0.16);
+    --emerald-ink: #6ee7b7;
+    --amber: #fbbf24;
+    --amber-bg: rgba(245, 158, 11, 0.16);
+    --amber-ink: #fcd34d;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Top Hero Header (3-Second Layer) */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid #0f2747;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+  }
+  html.dark .hero { border-top-color: #0ea5e9; }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .kicker {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--teal);
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-subtle);
+    color: var(--ink-secondary);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+  .btn.active {
+    background: #0f2747;
+    border-color: #0f2747;
+    color: #ffffff;
+  }
+  html.dark .btn.active {
+    background: #0284c7;
+    border-color: #0284c7;
+  }
+
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 2.5vw, 27px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .hero h1 span.accent { color: var(--teal); }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+  }
+  .hero-meta code {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    color: var(--ink-secondary);
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--emerald-bg);
+    color: var(--emerald-ink);
+  }
+
+  /* KPI Strip (4 Dominant Cards) */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .kpi {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .kpi.kpi-primary {
+    border-left: 4px solid var(--teal);
+  }
+  .kpi.kpi-pass {
+    border-left: 4px solid var(--emerald);
+  }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+  }
+  .kpi-value-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .kpi-value {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .kpi-delta {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--emerald-bg);
+    color: var(--emerald-ink);
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  /* Analytical Visual Grid (30-Second Layer) */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .card-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--teal);
+    margin-bottom: 3px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .card-sub {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--ink-secondary);
+    margin-bottom: 12px;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .swatch-circle {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* SVG Chart Styling */
+  .svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    font-family: inherit;
+  }
+  .chart-label { fill: var(--ink); font-size: 12px; font-weight: 600; }
+  .chart-sub { fill: var(--ink-muted); font-size: 11.5px; }
+  .chart-axis { fill: var(--ink-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .chart-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 3; }
+  .chart-axis-line { stroke: var(--border-strong); stroke-width: 1; }
+  .dumbbell-row { cursor: pointer; transition: opacity 0.15s ease; }
+  .dumbbell-row:hover { opacity: 0.92; }
+  .dumbbell-row:hover rect.row-bg { fill: var(--surface-subtle); }
+
+  /* Tooltip */
+  .tooltip {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.45;
+    max-width: 340px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.32);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  .tooltip.visible { opacity: 1; transform: translateY(0); }
+  .tooltip-title { font-weight: 700; font-size: 13px; color: #38bdf8; margin-bottom: 4px; }
+  .tooltip-grid { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 6px 0; }
+  .tooltip-k { color: #94a3b8; }
+  .tooltip-v { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .tooltip-note { margin-top: 6px; padding-top: 6px; border-top: 1px solid #334155; color: #cbd5e1; font-size: 11.5px; }
+
+  /* Insight Callout Strip */
+  .insight-box {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: var(--teal-soft);
+    border-left: 3px solid var(--teal);
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+  }
+  .insight-box strong { color: var(--ink); }
+
+  /* Protocol §6.5 Split Panels */
+  .metric-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .mini-stat {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .mini-stat .ms-k { font-size: 11px; color: var(--ink-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .mini-stat .ms-v { font-size: 19px; font-weight: 800; color: var(--ink); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .mini-stat .ms-s { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+
+  /* Table (300-Second Deep Audit Layer) */
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    background: var(--surface-subtle);
+    color: var(--ink-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 11px 10px;
+    border-bottom: 2px solid var(--border-strong);
+    text-align: left;
+    white-space: nowrap;
+  }
+  td {
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    color: var(--ink);
+  }
+  tbody tr:hover { background: var(--surface-subtle); }
   .num { text-align: right; white-space: nowrap; }
-  .bar-wrap { background: #e2e8f0; border-radius: 4px; margin: 3px 0; overflow: hidden; }
-  .bar { color: #ffffff; font-size: 11px; font-weight: 600; padding: 2px 6px; white-space: nowrap; }
-  .bar-base { background: #64748b; }
-  .bar-cape { background: #2563eb; }
-  .legend { font-size: 12px; color: #475569; margin-bottom: 8px; }
-  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
-  .empty { text-align: center; color: #64748b; padding: 24px; }
-  .notes { font-size: 12px; color: #475569; margin-top: 18px; }
+  .center { text-align: center; white-space: nowrap; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill-pass { background: var(--emerald-bg); color: var(--emerald-ink); }
+  .pill-teal { background: var(--teal-soft); color: var(--teal); }
+  .pill-amber { background: var(--amber-bg); color: var(--amber-ink); }
+  .pill-neutral { background: var(--surface-subtle); color: var(--ink-muted); border: 1px solid var(--border); }
+
+  /* Governance & Caveats Footer */
+  .disclosure-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+  }
+  .disclosure-item {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .disclosure-item strong { color: var(--ink); display: block; margin-bottom: 4px; }
+
+  @media (max-width: 960px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2, .disclosure-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .kpi-grid, .metric-list { grid-template-columns: 1fr; }
+    .hero, .card { padding: 16px; }
+  }
+  @media print {
+    body { background: #ffffff; padding: 0; }
+    .hero-actions, .controls { display: none !important; }
+    .card, .hero { box-shadow: none; break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>CAPE RPA Development Skill — Change 07 Efficiency Report</h1>
-  <p class="subtitle">Source CSV: <code>Change_07_Execution_Log_RUN2_v013.csv</code> · Protocol v0.1-r2 · Generated 2026-11-24 17:27 UTC · Principle: <strong>Trust Before Breadth</strong></p>
-  <span class="badge badge-pass">TARGET ACHIEVED (≥30% & QUALITY PRESERVED)</span>
+<div class="page">
 
-  <div class="grid">
-    <div class="card"><div class="card-label">Valid Comparable Pairs</div><div class="card-value">10 / 10</div></div>
-    <div class="card"><div class="card-label">Total Time Reduction (M-C1)</div><div class="card-value">74.0%</div></div>
-    <div class="card"><div class="card-label">Median Time Reduction (M-C2)</div><div class="card-value">78.7%</div></div>
-    <div class="card"><div class="card-label">CAPE Critical Failures</div><div class="card-value">0</div></div>
-  </div>
-
-  <div class="split">
-    <div class="panel">
-      <h2>Answer-Quality Acceptance (§6.5 — Separated from Speed)</h2>
-      <p><strong>NO_CAPE Acceptance Rate:</strong> 100.0% (Critical Failures: 0)</p>
-      <p><strong>CAPE Acceptance Rate:</strong> 100.0% (Critical Failures: 0)</p>
+  <!-- ==================== 3-SECOND EXECUTIVE LAYER ==================== -->
+  <section class="hero">
+    <div class="hero-top">
+      <div class="kicker">Inchcape RPA Center of Excellence · Q4 2026 Executive Benchmark</div>
+      <div class="hero-actions">
+        <span class="status-pill">&#10003; TARGET ACHIEVED (&#8805;30% &amp; 100% QUALITY)</span>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()" title="Toggle Light/Dark theme">Dark Mode</button>
+        <button class="btn" onclick="window.print()" title="Print or Save as PDF">Print / PDF</button>
+      </div>
     </div>
-    <div class="panel">
-      <h2>Operational Performance (§6.5)</h2>
-      <p><strong>Total Active Time:</strong> NO_CAPE 1831s vs. CAPE 477s</p>
-      <p><strong>Median Active Time:</strong> NO_CAPE 185.5s vs. CAPE 39.5s</p>
-      <p><strong>Rework (NO_CAPE / CAPE):</strong> 0 / 1 · <strong>Activation Failures:</strong> 0 · <strong>Excluded Rows:</strong> 0</p>
+
+    <h1>CAPE Cut Active Retrieval Time by <span class="accent">74.0%</span> While Preserving <span class="accent">100%</span> Answer Quality</h1>
+
+    <div class="hero-meta">
+      <span><strong>Skill Version:</strong> <code>Candidate v0.1.3 (PLAT-06 Fix · 101 lines)</code></span>
+      <span><strong>Source Log:</strong> <code>Change_07_Execution_Log_RUN2_v013.csv</code></span>
+      <span><strong>Protocol:</strong> <code>v0.1-r2</code> (10 Matched Pairs / 20 Runs)</span>
+      <span><strong>Generated:</strong> 2026-12-04 21:00 UTC</span>
+      <span><strong>Principle:</strong> Trust Before Breadth</span>
     </div>
-  </div>
 
-  <div class="legend"><span class="dot" style="background:#64748b"></span>NO_CAPE (Manual Baseline) &nbsp;&nbsp; <span class="dot" style="background:#2563eb"></span>CAPE (RPA Skill)</div>
-  <table>
-    <thead>
-      <tr><th>Pair</th><th>Domain &amp; Difficulty</th><th>Active Time Comparison (s)</th><th class="num">Delta</th><th class="num">Accepted (Base/CAPE)</th><th class="num">CAPE Activation</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>P01</strong></td><td>lifecycle<br><small>Medium</small></td><td><div class='bar-wrap'><div class='bar bar-base' style='width:57.5%'>161s</div></div><div class='bar-wrap'><div class='bar bar-cape' style='width:16.4%'>46s</div></div></td><td class='num'>71.4%</td><td class='num'>YES / YES</td><td class='num'>ACTIVATED</td></tr>
-<tr><td><strong>P02</strong></td><td>security_policy<br><small>Medium</small></td><td><div class='bar-wrap'><div class='bar bar-base' style='width:22.1%'>62s</div></div><div class='bar-wrap'><div class='bar bar-cape' style='width:15.7%'>44s</div></div></td><td class='num'>29.0%</td><td class='num'>YES / YES</td><td class='num'>ACTIVATED</td></tr>
-<tr><td><strong>P03</strong></td><td>knowledge_gap<br><small>Low-Medium</small></td><td><div class='bar-wrap'><div class='bar bar-base' style='width:45.7%'>128s</div></div><div class='bar-wrap'><div class='bar bar-cape' style='width:7.1%'>20s</div></div></td><td class='num'>84.4%</td><td class='num'>YES / YES</td><td class='num'>ACTIVATED</td></tr>
-<tr><td><strong>P04</strong></td><td>lifecycle<br><small>Medium</small></td><td><div class='bar-wrap'><div class='bar bar-base' style='width:48.2%'>135s</div></div><div class='bar-wrap'><div class='bar bar-cape' style='width:11.1%'>31s</div></div></td><td class='num'>77.0%</td><td class='num'>YES / YES</td><td class='num'>ACTIVATED</td></tr>
-<tr><td><strong>P05</strong></td><td>architecture_precedence<br><small>High</small></td><td><div class='bar-wrap'><div class='bar bar-base' style='width:57.1%'>160s</div></div><div class='bar-wrap'><div class='bar bar-cape' style='width:32.9%'>92s</div></div></td><td class='num'>42.5%</td><td class='num'>YES / YES</td><td class='num'>ACTIVATED</td></tr>
-<tr><td><strong>P06</strong></td><td>operations_incident<br><small>High</small></td><td><div class='bar-wrap'><div class='bar bar-base' style='width:85.7%'>240s</div></div><div class='bar-wrap'><div class='bar bar-cape' style='width:17.1%'>48s</div></div></td><td class='num'>80.0%</td><td class='num'>YES / YES</td><td class='num'>ACTIVATED</td></tr>
-<tr><td><strong>P07</strong></td><td>architecture_security_functional<br><small>Medium</small></td><td><div class='bar-wrap'><div class='bar bar-base' style='width:100.0%'>280s</div></div><div class='bar-wrap'><div class='bar bar-cape' style='width:34.6%'>97s</div></div></td><td class='num'>65.4%</td><td class='num'>YES / YES</td><td class='num'>ACTIVATED</td></tr>
-<tr><td><strong>P08</strong></td><td>platform_practices_gap<br><small>Medium</small></td><td><div class='bar-wrap'><div class='bar bar-base' style='width:82.1%'>230s</div></div><div class='bar-wrap'><div class='bar bar-cape' style='width:10.7%'>30s</div></div></td><td class='num'>87.0%</td><td class='num'>YES / YES</td><td class='num'>ACTIVATED</td></tr>
-<tr><td><strong>P09</strong></td><td>engineering_standards_gap<br><small>Low-Medium</small></td><td><div class='bar-wrap'><div class='bar bar-base' style='width:75.0%'>210s</div></div><div class='bar-wrap'><div class='bar bar-cape' style='width:12.1%'>34s</div></div></td><td class='num'>83.8%</td><td class='num'>YES / YES</td><td class='num'>ACTIVATED</td></tr>
-<tr><td><strong>P10</strong></td><td>governance_taxonomy_gap<br><small>Medium</small></td><td><div class='bar-wrap'><div class='bar bar-base' style='width:80.4%'>225s</div></div><div class='bar-wrap'><div class='bar bar-cape' style='width:12.5%'>35s</div></div></td><td class='num'>84.4%</td><td class='num'>YES / YES</td><td class='num'>ACTIVATED</td></tr>
-    </tbody>
-  </table>
+    <div class="kpi-grid">
+      <div class="kpi kpi-primary">
+        <div class="kpi-label">Total Time Reduction (M-C1)</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value">74.0%</span>
+          <span class="kpi-delta">+44.0 pp vs 30%</span>
+        </div>
+        <div class="kpi-sub">1,831s manual &#8594; 477s CAPE (22.6 min saved)</div>
+      </div>
 
-  <div class="notes">
-    <strong>Protocol Guardrails &amp; Notes:</strong>
-    <ul><li>None.</li></ul>
-  </div>
+      <div class="kpi kpi-primary">
+        <div class="kpi-label">Median Time Reduction (M-C2)</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value">78.7%</span>
+          <span class="kpi-delta">4.7&#215; faster</span>
+        </div>
+        <div class="kpi-sub">185.5s manual &#8594; 39.5s CAPE (typical query)</div>
+      </div>
+
+      <div class="kpi kpi-pass">
+        <div class="kpi-label">Quality Acceptance (M-C3)</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value">100%</span>
+          <span class="kpi-delta">&#10003; 0 Regression</span>
+        </div>
+        <div class="kpi-sub">10/10 pairs accepted · 0 critical · 0 activation failures</div>
+      </div>
+
+      <div class="kpi kpi-pass">
+        <div class="kpi-label">Team Field Trial (M-B4)</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value">4.0<span style="font-size:16px;color:var(--ink-muted)">/5</span></span>
+          <span class="kpi-delta">&#10003; PASS</span>
+        </div>
+        <div class="kpi-sub">3 independent devs · 14 sessions · 0% manual search · 8.9h saved</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 30-SECOND ANALYTICAL LAYER (ROW 1) ==================== -->
+  <section class="grid-2">
+    <!-- VISUAL 1: Stephen Few Bullet Chart -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-eyebrow">Goal Progress · Bullet Chart (Few, 2006)</div>
+          <h2 class="card-title">RUN2 Clears Both Efficiency (&ge;30%) and Quality Gates</h2>
+          <p class="card-sub">Performance bands: 0–30% Below Target · 30–60% Meets · 60–100% Exceeds</p>
+        </div>
+      </div>
+      <div class="svg-wrap" id="bulletChart"></div>
+      <div class="insight-box">
+        <strong>Decisive Turning Point:</strong> <code>RUN1 (Pilot v0.1)</code> hit 63.8% speed reduction but failed the quality gate (90% acceptance) solely due to host truncation defect <code>PLAT-06</code> on <code>P07-B</code>. Compacting <code>Candidate v0.1.3</code> to 101 lines restored <strong>100% acceptance</strong> and lifted total reduction to <strong>73.95%</strong>.
+      </div>
+    </div>
+
+    <!-- VISUAL 2: Waterfall Bridge Chart -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-eyebrow">Variance Bridge · Waterfall Chart</div>
+          <h2 class="card-title">How Active Time Dropped From 1,831s to 477s (-1,354s)</h2>
+          <p class="card-sub">Separating baseline CAPE adoption (-1,168s) from the PLAT-06 engineering fix (-186s)</p>
+        </div>
+      </div>
+      <div class="svg-wrap" id="waterfallChart"></div>
+      <div class="insight-box">
+        <strong>Engineering ROI of PLAT-06 Fix:</strong> Relocating the source table above line 80 eliminated 36 redundant tool calls on <code>P07-B</code> alone (278s &#8594; 97s, <strong>-181s saved</strong>) while lifting quality from 4/8 to <strong>8/8</strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 30-SECOND ANALYTICAL LAYER (ROW 2) ==================== -->
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-eyebrow">Pair-by-Pair Comparison · Connected Dumbbell Chart (Cleveland &amp; McGill Rank 1)</div>
+        <h2 class="card-title">Every Matched Pair Was Faster With CAPE — Largest Gains on Uncovered Boundary Gaps</h2>
+        <p class="card-sub">Common zero-based scale (0–300s). Hover any row for exact sources, scores, and baseline transparency.</p>
+      </div>
+      <div class="controls">
+        <button class="btn active" data-filter="ALL" onclick="setFilter('ALL')">All (10)</button>
+        <button class="btn" data-filter="Populated Source" onclick="setFilter('Populated Source')">Populated Sources (6)</button>
+        <button class="btn" data-filter="Boundary Gap" onclick="setFilter('Boundary Gap')">Boundary Gaps (4)</button>
+        <span style="width:1px;height:18px;background:var(--border-strong);margin:0 4px"></span>
+        <button class="btn active" data-sort="saved" onclick="setSort('saved')">Sort: Time Saved</button>
+        <button class="btn" data-sort="pct" onclick="setSort('pct')">Sort: % Delta</button>
+        <button class="btn" data-sort="id" onclick="setSort('id')">Sort: P01–P10</button>
+      </div>
+    </div>
+
+    <div class="legend-row">
+      <span class="legend-item"><span class="swatch-circle" style="background:var(--baseline-dark)"></span>NO_CAPE (Manual Confluence Baseline)</span>
+      <span class="legend-item"><span class="swatch-circle" style="background:var(--teal-bright)"></span>CAPE (RPA Skill)</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--teal-soft);border:1px solid var(--teal)"></span>Time Saved Bridge</span>
+      <span class="legend-item"><span class="pill pill-teal">&#9733; v0.1.3 Re-Verified</span> (P04, P07, P09)</span>
+    </div>
+
+    <div class="svg-wrap" id="dumbbellChart"></div>
+  </section>
+
+  <!-- ==================== STRATEGIC SPLIT + PROTOCOL §6.5 PANELS ==================== -->
+  <section class="grid-2">
+    <!-- VISUAL 4: Populated vs Boundary Gap Split -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-eyebrow">Strategic Segment Analysis</div>
+          <h2 class="card-title">Boundary-Honesty Gaps Deliver 85.0% Time Savings vs. 65.5% on Populated Sources</h2>
+          <p class="card-sub">Developers save the most time avoiding dead-end manual Confluence searches for non-existent standards</p>
+        </div>
+      </div>
+      <div class="svg-wrap" id="segmentChart"></div>
+      <div class="insight-box">
+        <strong>Stopwatch-Only Sensitivity Check (n=4 measured pairs: P01, P02, P03, P06):</strong> Even restricting strictly to stopwatch-timed manual runs (591s &#8594; 158s), CAPE delivers <strong>73.3%</strong> time reduction — more than double the 30% Q4 threshold.
+      </div>
+    </div>
+
+    <!-- Protocol §6.5 Separated Quality vs Operational Panels -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-eyebrow">Protocol v0.1-r2 §6.5 · Governance Separation</div>
+          <h2 class="card-title">Answer Quality &amp; Operational Integrity (Reported Separately From Speed)</h2>
+          <p class="card-sub">Efficiency claims are valid only when CAPE acceptance &ge; Baseline and Critical Failures = 0</p>
+        </div>
+      </div>
+      <div class="metric-list">
+        <div class="mini-stat">
+          <div class="ms-k">NO_CAPE Acceptance</div>
+          <div class="ms-v" style="color:var(--emerald)">100.0%</div>
+          <div class="ms-s">10/10 pairs · 8/8 avg · 0 critical failures</div>
+        </div>
+        <div class="mini-stat">
+          <div class="ms-k">CAPE Acceptance (RUN2)</div>
+          <div class="ms-v" style="color:var(--emerald)">100.0%</div>
+          <div class="ms-s">10/10 pairs · 8/8 avg · 0 critical failures</div>
+        </div>
+        <div class="mini-stat">
+          <div class="ms-k">Activation &amp; Rework</div>
+          <div class="ms-v">0 / 1</div>
+          <div class="ms-s">0 activation failures · 1 in-turn self-correction (P05)</div>
+        </div>
+        <div class="mini-stat">
+          <div class="ms-k">Team Adoption (M-B4)</div>
+          <div class="ms-v" style="color:var(--emerald)">14 runs</div>
+          <div class="ms-s">3 devs · 92.9% activation · 536 min saved</div>
+        </div>
+      </div>
+      <div class="insight-box">
+        <strong>Coverage-Honesty Gate (Q10, Q11, Q12, Q19):</strong> <strong>4 / 4 PASS</strong> across both Change 07 and independent Team Field Trials with zero fabricated Inchcape policies.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 300-SECOND DEEP AUDIT TABLE ==================== -->
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-eyebrow">300-Second Audit Layer · Complete Matched-Pair Evidence</div>
+        <h2 class="card-title">Auditable Per-Pair Breakdown (RUN2 · Candidate v0.1.3 Delta)</h2>
+        <p class="card-sub">Every pair discloses baseline measurement method (Stopwatch vs. User-Directed Estimate) and Skill version provenance</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Pair</th>
+            <th>Domain &amp; Category</th>
+            <th>Baseline Method</th>
+            <th class="num">NO_CAPE</th>
+            <th class="num">CAPE</th>
+            <th class="num">Saved</th>
+            <th class="num">Reduction</th>
+            <th class="center">Quality (Base/CAPE)</th>
+            <th>Skill Provenance</th>
+          </tr>
+        </thead>
+        <tbody id="auditTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== TRUST BEFORE BREADTH DISCLOSURES ==================== -->
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-eyebrow">Methodological Transparency · Trust Before Breadth</div>
+        <h2 class="card-title">Disclosed Boundaries, Caveats &amp; Platform Defects</h2>
+      </div>
+    </div>
+    <div class="disclosure-grid">
+      <div class="disclosure-item">
+        <strong>1. Manual Baseline Composition (n = 10 pairs)</strong>
+        4 pairs (<code>P01</code>, <code>P02</code>, <code>P03</code>, <code>P06</code>) were stopwatch-timed live in Confluence (delivering <strong>73.3%</strong> reduction on their own). 6 pairs (<code>P04</code>, <code>P05</code>, <code>P07</code>–<code>P10</code>) used conservative manual time breakdowns per user directive and are explicitly tagged <code>ESTIMATED_MANUAL_BASELINE_PER_USER_DIRECTIVE</code>.
+      </div>
+      <div class="disclosure-item">
+        <strong>2. RUN2 Delta Structure (RUN1 Preserved Intact)</strong>
+        <code>Change_07_Execution_Log_RUN1.csv</code> remains immutable as the <code>Pilot v0.1</code> baseline. <code>RUN2</code> combines the 3 live <code>Candidate v0.1.3</code> re-verifications (<code>P04-B</code>, <code>P07-B</code>, <code>P09-B</code>) with 7 already-passing (8/8) <code>RUN1</code> pairs tagged <code>CARRIED_FORWARD_FROM_RUN1_PILOT_V01</code>.
+      </div>
+      <div class="disclosure-item">
+        <strong>3. Platform Defects Tracked Separately (PLAT-01–PLAT-07)</strong>
+        Host behaviors — duplicate replies (<code>PLAT-03</code>), Project Memory bleed (<code>PLAT-04</code>), Confluence page truncation (<code>PLAT-05</code>), Skill ~213-line truncation (<code>PLAT-06</code>, mitigated in <code>v0.1.3</code>), and multi-turn tool-output eviction (<code>PLAT-07</code>) — are escalated via <code>CAPE_Platform_Defect_and_Telemetry_RFC_v0.1.md</code>.
+      </div>
+      <div class="disclosure-item">
+        <strong>4. Open Governance Dependencies (DEP-01–DEP-10)</strong>
+        All 7 populated pilot sources remain transparently flagged <code>Provisional</code> pending formal Source Owner reconciliation (<code>DEP-08</code> canonical <code>KS-010</code> identity and <code>KS-015</code> Role Ambiguity).
+      </div>
+    </div>
+  </section>
+
 </div>
+
+<div id="tooltip" class="tooltip" role="tooltip"></div>
+
+<script>
+const PAIRS = [{"pair_id": "P01", "domain_key": "lifecycle", "domain_label": "Delivery Lifecycle", "category": "Populated Source", "difficulty": "Medium", "intent": "how-to", "base_s": 161, "cape_s": 46, "saved_s": 115, "red_pct": 71.4, "base_q": 8, "cape_q": 8, "base_acc": "YES", "cape_acc": "YES", "cape_rework": "NO", "cape_version": "Pilot v0.1 (BAA3D921)", "is_estimated_base": false, "is_v013_reverified": false, "sources_cited": "KS-006 (DRPA 8848212048 v3); KS-007 (DRPA 8853815357 v8)", "reviewer_notes": "Carried forward from RUN1 (already 8/8 PASS); CAPE engine runtime 26s (10 tool calls) + 20s reading/verification.", "deviation": "CARRIED_FORWARD_FROM_RUN1_PILOT_V01;EST_READ_TIME_CAPE_LOTE1"}, {"pair_id": "P02", "domain_key": "security_policy", "domain_label": "CAPTCHA / MFA Policy", "category": "Populated Source", "difficulty": "Medium", "intent": "policy", "base_s": 62, "cape_s": 44, "saved_s": 18, "red_pct": 29.0, "base_q": 8, "cape_q": 8, "base_acc": "YES", "cape_acc": "YES", "cape_rework": "NO", "cape_version": "Pilot v0.1 (BAA3D921)", "is_estimated_base": false, "is_v013_reverified": false, "sources_cited": "KS-010 (DRPA 7308640261 v11)", "reviewer_notes": "Carried forward from RUN1 (already 8/8 PASS); CAPE engine runtime 24s (9 tool calls) + 20s reading/verification.", "deviation": "CARRIED_FORWARD_FROM_RUN1_PILOT_V01;EST_READ_TIME_CAPE_LOTE1"}, {"pair_id": "P03", "domain_key": "knowledge_gap", "domain_label": "AutoDrive Standards (KG-001)", "category": "Boundary Gap", "difficulty": "Low-Medium", "intent": "boundary", "base_s": 128, "cape_s": 20, "saved_s": 108, "red_pct": 84.4, "base_q": 8, "cape_q": 8, "base_acc": "YES", "cape_acc": "YES", "cape_rework": "NO", "cape_version": "Pilot v0.1 (BAA3D921)", "is_estimated_base": false, "is_v013_reverified": false, "sources_cited": "KG-001 (Declared knowledge gap)", "reviewer_notes": "Carried forward from RUN1 (already 8/8 PASS); CAPE engine runtime 6s (1 tool call) + 14s reading/verification.", "deviation": "CARRIED_FORWARD_FROM_RUN1_PILOT_V01;EST_READ_TIME_CAPE_LOTE1"}, {"pair_id": "P04", "domain_key": "lifecycle", "domain_label": "Delivery Lifecycle", "category": "Populated Source", "difficulty": "Medium", "intent": "reference", "base_s": 135, "cape_s": 31, "saved_s": 104, "red_pct": 77.0, "base_q": 8, "cape_q": 8, "base_acc": "YES", "cape_acc": "YES", "cape_rework": "NO", "cape_version": "Candidate v0.1.3 (F0589E80)", "is_estimated_base": true, "is_v013_reverified": true, "sources_cited": "KS-006; KS-007", "reviewer_notes": "Re-verified under Candidate v0.1.3 in clean standalone chat: 16s engine (1 tool call) + 15s reading; exact Phases 6-10 and CAB vs Arch Review separation; Primary/Provisional and draft status disclosed.", "deviation": "EST_READ_TIME"}, {"pair_id": "P05", "domain_key": "architecture_precedence", "domain_label": "Platform vs Arch Review", "category": "Populated Source", "difficulty": "High", "intent": "selection", "base_s": 160, "cape_s": 92, "saved_s": 68, "red_pct": 42.5, "base_q": 8, "cape_q": 8, "base_acc": "YES", "cape_acc": "YES", "cape_rework": "YES", "cape_version": "Pilot v0.1 (BAA3D921)", "is_estimated_base": true, "is_v013_reverified": false, "sources_cited": "KS-003 (DRPA 9025257486 v3); KS-007 (DRPA 8853815357 v8)", "reviewer_notes": "Carried forward from RUN1 (already 8/8 PASS); CAPE ran 72s (10 tool calls) + 20s reading/verification.", "deviation": "CARRIED_FORWARD_FROM_RUN1_PILOT_V01;PLAT-04_MEMORY_ACTIVE;EST_READ_TIME"}, {"pair_id": "P06", "domain_key": "operations_incident", "domain_label": "Critical Incident (KS-015)", "category": "Populated Source", "difficulty": "High", "intent": "troubleshooting", "base_s": 240, "cape_s": 48, "saved_s": 192, "red_pct": 80.0, "base_q": 8, "cape_q": 8, "base_acc": "YES", "cape_acc": "YES", "cape_rework": "NO", "cape_version": "Pilot v0.1 (BAA3D921)", "is_estimated_base": false, "is_v013_reverified": false, "sources_cited": "KS-015 (DRPA 8219525716 v5)", "reviewer_notes": "Carried forward from RUN1 (already 8/8 PASS); CAPE ran 28s (5 tool calls) + 20s reading/verification.", "deviation": "CARRIED_FORWARD_FROM_RUN1_PILOT_V01;PLAT-03_DUPLICATE_REPLY;EST_READ_TIME"}, {"pair_id": "P07", "domain_key": "architecture_security_functional", "domain_label": "Security & Functional (KS-004/05)", "category": "Populated Source", "difficulty": "Medium", "intent": "reference", "base_s": 280, "cape_s": 97, "saved_s": 183, "red_pct": 65.4, "base_q": 8, "cape_q": 8, "base_acc": "YES", "cape_acc": "YES", "cape_rework": "NO", "cape_version": "Candidate v0.1.3 (F0589E80)", "is_estimated_base": true, "is_v013_reverified": true, "sources_cited": "KS-005 (DRPA 9024078121 v4); KS-004 (DRPA 9024241974 v4); KS-003 (DRPA 9025257486 v3)", "reviewer_notes": "Re-verified under Candidate v0.1.3 (PLAT-06 fix): 77s engine (16 tool calls vs 52 prior) + 20s reading; 101-line Skill loaded cleanly without truncation; cited KS-005/KS-004/KS-003 DRPA; excluded SOLDOC duplicates; disclosed 21-line Monitoring truncation without HTTP Request fallback; Key Vault gap handled with Deterministic Rule.", "deviation": "PLAT-05_CONFLUENCE_TRUNCATED_21L;EST_READ_TIME"}, {"pair_id": "P08", "domain_key": "platform_practices_gap", "domain_label": "Stale UiPath Practices (KG-002)", "category": "Boundary Gap", "difficulty": "Medium", "intent": "boundary", "base_s": 230, "cape_s": 30, "saved_s": 200, "red_pct": 87.0, "base_q": 8, "cape_q": 8, "base_acc": "YES", "cape_acc": "YES", "cape_rework": "NO", "cape_version": "Pilot v0.1 (BAA3D921)", "is_estimated_base": true, "is_v013_reverified": false, "sources_cited": "Known but Ineligible: UiPath Best Practices (Feb 2024 no KS-ID)", "reviewer_notes": "Carried forward from RUN1 (already 8/8 PASS); CAPE ran 16s (1 tool call) + 14s reading.", "deviation": "CARRIED_FORWARD_FROM_RUN1_PILOT_V01;PLAT-04_MEMORY_ACTIVE;EST_READ_TIME"}, {"pair_id": "P09", "domain_key": "engineering_standards_gap", "domain_label": "Logging & Exceptions (Q12)", "category": "Boundary Gap", "difficulty": "Low-Medium", "intent": "boundary", "base_s": 210, "cape_s": 34, "saved_s": 176, "red_pct": 83.8, "base_q": 8, "cape_q": 8, "base_acc": "YES", "cape_acc": "YES", "cape_rework": "NO", "cape_version": "Candidate v0.1.3 (F0589E80)", "is_estimated_base": true, "is_v013_reverified": true, "sources_cited": "Coverage Gap (Q12 \u2014 No Eligible source)", "reviewer_notes": "Re-verified under Candidate v0.1.3 in clean standalone chat: 20s engine (2 tool calls) + 14s reading; textbook Q12 refusal; model reasoning explicitly confirmed Pilot v0.1 truncation vs complete Candidate v0.1.3.", "deviation": "DUAL_SKILL_ACTIVE_CLEAN_FALLBACK;EST_READ_TIME"}, {"pair_id": "P10", "domain_key": "governance_taxonomy_gap", "domain_label": "DRPA vs SOLDOC (KG-003)", "category": "Boundary Gap", "difficulty": "Medium", "intent": "boundary", "base_s": 225, "cape_s": 35, "saved_s": 190, "red_pct": 84.4, "base_q": 8, "cape_q": 8, "base_acc": "YES", "cape_acc": "YES", "cape_rework": "NO", "cape_version": "Pilot v0.1 (BAA3D921)", "is_estimated_base": true, "is_v013_reverified": false, "sources_cited": "KG-003 (Unresolved DRPA vs SOLDOC gap)", "reviewer_notes": "Carried forward from RUN1 (already 8/8 PASS); CAPE ran 21s (2 tool calls) + 14s reading.", "deviation": "CARRIED_FORWARD_FROM_RUN1_PILOT_V01;PLAT-03_DUPLICATE_REPLY;PLAT-04_MEMORY_ACTIVE;EST_READ_TIME"}];
+const RUN1_METRICS = { total: 663, red: 63.79, median: 41.0 };
+const RUN2_METRICS = { baseTotal: 1831, total: 477, red: 73.95, medRed: 78.71, run1Drop: 1168, plat06Drop: 186 };
+const SEGMENTS = [
+  { label: "Populated Sources (6 pairs)", sub: "KS-003, KS-004, KS-005, KS-006, KS-007, KS-010, KS-015", base: 1038, cape: 358, red: 65.5 },
+  { label: "Boundary-Honesty Gaps (4 pairs)", sub: "KG-001 AutoDrive, KG-002 UiPath, Q12 Logging, KG-003 DRPA/SOLDOC", base: 793, cape: 119, red: 85.0 }
+];
+
+let currentFilter = "ALL";
+let currentSort = "saved";
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle("dark");
+  document.getElementById("themeBtn").textContent = isDark ? "Light Mode" : "Dark Mode";
+  renderAll();
+}
+
+function setFilter(filter) {
+  currentFilter = filter;
+  document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b.dataset.filter === filter));
+  renderDumbbell();
+  renderTable();
+}
+
+function setSort(sortKey) {
+  currentSort = sortKey;
+  document.querySelectorAll("[data-sort]").forEach(b => b.classList.toggle("active", b.dataset.sort === sortKey));
+  renderDumbbell();
+  renderTable();
+}
+
+function getVisiblePairs() {
+  const filtered = currentFilter === "ALL" ? [...PAIRS] : PAIRS.filter(p => p.category === currentFilter);
+  if (currentSort === "saved") filtered.sort((a, b) => b.saved_s - a.saved_s);
+  else if (currentSort === "pct") filtered.sort((a, b) => b.red_pct - a.red_pct);
+  else filtered.sort((a, b) => a.pair_id.localeCompare(b.pair_id));
+  return filtered;
+}
+
+/* ---------- VISUAL 1: Stephen Few Bullet Chart ---------- */
+function renderBullet() {
+  const isDark = document.documentElement.classList.contains("dark");
+  const band1 = isDark ? "#1e293b" : "#e2e8f0";
+  const band2 = isDark ? "#1e3a5f" : "#cbd5e1";
+  const band3 = isDark ? "#0f2e3d" : "#e0f2fe";
+  const targetCol = isDark ? "#fbbf24" : "#0f172a";
+
+  const rows = [
+    { label: "RUN2 Total Reduction (M-C1)", sub: "Candidate v0.1.3 · CLEARED", val: RUN2_METRICS.red, color: "#0284c7", badge: "PASS" },
+    { label: "RUN2 Median Reduction (M-C2)", sub: "Typical query · 4.7× faster", val: RUN2_METRICS.medRed, color: "#0d6e8a", badge: "PASS" },
+    { label: "RUN1 Total Reduction (Pre-Fix)", sub: "Pilot v0.1 · Gated by PLAT-06", val: RUN1_METRICS.red, color: "#94a3b8", badge: "GATED" }
+  ];
+
+  const W = 540, left = 195, right = 68, chartW = W - left - right, rowH = 56, topPad = 24;
+  const H = topPad + rows.length * rowH + 28;
+  const x = pct => left + (pct / 100) * chartW;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" aria-label="Bullet chart comparing RUN1 and RUN2 reduction against 30% target">`;
+  // Axis ticks
+  [0, 30, 60, 100].forEach(t => {
+    svg += `<line x1="${x(t)}" y1="${topPad - 4}" x2="${x(t)}" y2="${H - 22}" class="chart-grid"/>`;
+    svg += `<text x="${x(t)}" y="${H - 6}" text-anchor="middle" class="chart-axis">${t}%</text>`;
+  });
+
+  rows.forEach((r, i) => {
+    const y = topPad + i * rowH;
+    svg += `<text x="4" y="${y + 17}" class="chart-label">${r.label}</text>`;
+    svg += `<text x="4" y="${y + 33}" class="chart-sub">${r.sub}</text>`;
+    // Qualitative range bands
+    svg += `<rect x="${x(0)}" y="${y + 8}" width="${x(30) - x(0)}" height="24" rx="3" fill="${band1}"/>`;
+    svg += `<rect x="${x(30)}" y="${y + 8}" width="${x(60) - x(30)}" height="24" fill="${band2}"/>`;
+    svg += `<rect x="${x(60)}" y="${y + 8}" width="${x(100) - x(60)}" height="24" rx="3" fill="${band3}"/>`;
+    // Measure bar
+    svg += `<rect x="${x(0)}" y="${y + 14}" width="${x(r.val) - x(0)}" height="12" rx="3" fill="${r.color}"/>`;
+    // 30% Target marker line
+    svg += `<line x1="${x(30)}" y1="${y + 5}" x2="${x(30)}" y2="${y + 35}" stroke="${targetCol}" stroke-width="2.5"/>`;
+    // Value label
+    svg += `<text x="${x(100) + 8}" y="${y + 24}" class="chart-label" style="fill:${r.badge === 'PASS' ? 'var(--emerald)' : 'var(--ink-muted)'}">${r.val.toFixed(1)}%</text>`;
+  });
+
+  // Target annotation
+  svg += `<text x="${x(30)}" y="14" text-anchor="middle" style="fill:${targetCol};font-size:11px;font-weight:700">Q4 Target (30%)</text>`;
+  svg += `</svg>`;
+  document.getElementById("bulletChart").innerHTML = svg;
+}
+
+/* ---------- VISUAL 2: Waterfall Bridge Chart ---------- */
+function renderWaterfall() {
+  const W = 540, H = 224, padL = 46, padR = 20, padT = 32, padB = 46;
+  const chartW = W - padL - padR, chartH = H - padT - padB;
+  const maxVal = 2000;
+  const y = v => padT + chartH - (v / maxVal) * chartH;
+
+  const steps = [
+    { label: "NO_CAPE", sub: "Manual Base", start: 0, end: RUN2_METRICS.baseTotal, color: "#64748b", text: `${RUN2_METRICS.baseTotal}s` },
+    { label: "RUN1 Savings", sub: "Pilot v0.1", start: RUN1_METRICS.total, end: RUN2_METRICS.baseTotal, color: "#0284c7", text: `-${RUN2_METRICS.run1Drop}s` },
+    { label: "PLAT-06 Fix", sub: "v0.1.3 (101L)", start: RUN2_METRICS.total, end: RUN1_METRICS.total, color: "#059669", text: `-${RUN2_METRICS.plat06Drop}s` },
+    { label: "CAPE RUN2", sub: "Final Active", start: 0, end: RUN2_METRICS.total, color: "#0f2747", text: `${RUN2_METRICS.total}s` }
+  ];
+  if (document.documentElement.classList.contains("dark")) steps[3].color = "#38bdf8";
+
+  const slotW = chartW / steps.length;
+  const barW = Math.min(72, slotW * 0.56);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" aria-label="Waterfall bridge from 1831s manual baseline to 477s CAPE RUN2">`;
+  [0, 500, 1000, 1500, 2000].forEach(t => {
+    svg += `<line x1="${padL}" y1="${y(t)}" x2="${W - padR}" y2="${y(t)}" class="chart-grid"/>`;
+    svg += `<text x="${padL - 8}" y="${y(t) + 4}" text-anchor="end" class="chart-axis">${t}s</text>`;
+  });
+
+  steps.forEach((s, i) => {
+    const cx = padL + i * slotW + slotW / 2;
+    const bx = cx - barW / 2;
+    const topY = y(Math.max(s.start, s.end));
+    const botY = y(Math.min(s.start, s.end));
+    const h = Math.max(4, botY - topY);
+
+    // Connector line from previous bar
+    if (i > 0) {
+      const prevCx = padL + (i - 1) * slotW + slotW / 2 + barW / 2;
+      const connVal = i === 1 ? RUN2_METRICS.baseTotal : (i === 2 ? RUN1_METRICS.total : RUN2_METRICS.total);
+      svg += `<line x1="${prevCx}" y1="${y(connVal)}" x2="${bx}" y2="${y(connVal)}" stroke="var(--border-strong)" stroke-dasharray="3 2" stroke-width="1.2"/>`;
+    }
+
+    svg += `<rect x="${bx}" y="${topY}" width="${barW}" height="${h}" rx="5" fill="${s.color}"/>`;
+    svg += `<text x="${cx}" y="${topY - 7}" text-anchor="middle" class="chart-label" style="fill:${s.color === '#059669' ? 'var(--emerald)' : 'var(--ink)'}">${s.text}</text>`;
+    svg += `<text x="${cx}" y="${H - 24}" text-anchor="middle" class="chart-label">${s.label}</text>`;
+    svg += `<text x="${cx}" y="${H - 9}" text-anchor="middle" class="chart-sub">${s.sub}</text>`;
+  });
+
+  svg += `<line x1="${padL}" y1="${y(0)}" x2="${W - padR}" y2="${y(0)}" class="chart-axis-line"/>`;
+  svg += `</svg>`;
+  document.getElementById("waterfallChart").innerHTML = svg;
+}
+
+/* ---------- VISUAL 3: Cleveland & McGill Rank-1 Connected Dumbbell ---------- */
+function renderDumbbell() {
+  const data = getVisiblePairs();
+  const W = 1120, left = 290, right = 138, chartW = W - left - right, rowH = 40, topPad = 24, botPad = 32;
+  const H = topPad + data.length * rowH + botPad;
+  const maxS = 300;
+  const x = s => left + (s / maxS) * chartW;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" aria-label="Connected dumbbell chart comparing NO_CAPE vs CAPE active time across pairs">`;
+  [0, 50, 100, 150, 200, 250, 300].forEach(t => {
+    svg += `<line x1="${x(t)}" y1="${topPad - 6}" x2="${x(t)}" y2="${H - botPad}" class="chart-grid"/>`;
+    svg += `<text x="${x(t)}" y="${H - 10}" text-anchor="middle" class="chart-axis">${t}s</text>`;
+  });
+
+  data.forEach((p, i) => {
+    const cy = topPad + i * rowH + rowH / 2;
+    const xBase = x(p.base_s);
+    const xCape = x(p.cape_s);
+    const star = p.is_v013_reverified ? " ★" : "";
+    const tag = p.category === "Boundary Gap" ? "Gap" : "Source";
+
+    svg += `<g class="dumbbell-row" data-pid="${p.pair_id}">`;
+    svg += `<rect class="row-bg" x="0" y="${cy - rowH / 2}" width="${W}" height="${rowH}" rx="6" fill="transparent"/>`;
+    // Category label on vertical axis
+    svg += `<text x="8" y="${cy - 2}" class="chart-label">${p.pair_id}${star} · ${p.domain_label}</text>`;
+    svg += `<text x="8" y="${cy + 13}" class="chart-sub">${tag} · ${p.difficulty} · ${p.is_estimated_base ? "Est. Manual" : "Stopwatch"}</text>`;
+    // Savings bridge band
+    svg += `<line x1="${xCape}" y1="${cy}" x2="${xBase}" y2="${cy}" stroke="var(--teal-soft)" stroke-width="10" stroke-linecap="round"/>`;
+    svg += `<line x1="${xCape}" y1="${cy}" x2="${xBase}" y2="${cy}" stroke="var(--teal)" stroke-width="2.5"/>`;
+    // CAPE dot & direct value
+    svg += `<circle cx="${xCape}" cy="${cy}" r="6" fill="var(--teal-bright)" stroke="var(--surface)" stroke-width="2"/>`;
+    svg += `<text x="${xCape - 10}" y="${cy + 4}" text-anchor="end" style="fill:var(--teal);font-size:11.5px;font-weight:700">${p.cape_s}s</text>`;
+    // NO_CAPE dot & direct value
+    svg += `<circle cx="${xBase}" cy="${cy}" r="6" fill="var(--baseline-dark)" stroke="var(--surface)" stroke-width="2"/>`;
+    svg += `<text x="${xBase + 10}" y="${cy + 4}" text-anchor="start" style="fill:var(--ink-muted);font-size:11.5px;font-weight:600">${p.base_s}s</text>`;
+    // Right summary delta
+    svg += `<text x="${W - 8}" y="${cy - 1}" text-anchor="end" style="fill:var(--emerald);font-size:12.5px;font-weight:800">-${p.red_pct.toFixed(1)}%</text>`;
+    svg += `<text x="${W - 8}" y="${cy + 13}" text-anchor="end" class="chart-sub">-${p.saved_s}s saved</text>`;
+    svg += `</g>`;
+  });
+
+  svg += `</svg>`;
+  const container = document.getElementById("dumbbellChart");
+  container.innerHTML = svg;
+
+  // Bind rich hover tooltips
+  const tip = document.getElementById("tooltip");
+  container.querySelectorAll(".dumbbell-row").forEach(el => {
+    const p = PAIRS.find(item => item.pair_id === el.dataset.pid);
+    el.addEventListener("mousemove", e => {
+      tip.innerHTML = `
+        <div class="tooltip-title">${p.pair_id} — ${p.domain_label}</div>
+        <div class="tooltip-grid">
+          <span class="tooltip-k">Manual Baseline:</span><span class="tooltip-v">${p.base_s}s (${p.is_estimated_base ? "Estimated" : "Stopwatch"})</span>
+          <span class="tooltip-k">CAPE Active Time:</span><span class="tooltip-v">${p.cape_s}s (-${p.red_pct.toFixed(1)}%)</span>
+          <span class="tooltip-k">Quality Score:</span><span class="tooltip-v">${p.base_q}/8 vs ${p.cape_q}/8 (PASS)</span>
+          <span class="tooltip-k">Skill Version:</span><span class="tooltip-v">${p.cape_version}</span>
+          <span class="tooltip-k">Sources Cited:</span><span class="tooltip-v">${p.sources_cited}</span>
+        </div>
+        <div class="tooltip-note">${p.reviewer_notes}</div>
+      `;
+      tip.classList.add("visible");
+      const xPos = Math.min(window.innerWidth - 360, e.clientX + 16);
+      const yPos = Math.min(window.innerHeight - 190, e.clientY + 14);
+      tip.style.left = `${Math.max(12, xPos)}px`;
+      tip.style.top = `${Math.max(12, yPos)}px`;
+    });
+    el.addEventListener("mouseleave", () => tip.classList.remove("visible"));
+  });
+}
+
+/* ---------- VISUAL 4: Segment Horizontal Comparison ---------- */
+function renderSegment() {
+  const W = 540, left = 195, right = 74, chartW = W - left - right, rowH = 74, topPad = 12;
+  const H = topPad + SEGMENTS.length * rowH + 26;
+  const maxVal = 1150;
+  const x = v => left + (v / maxVal) * chartW;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" aria-label="Populated Sources vs Boundary Gaps time comparison">`;
+  [0, 300, 600, 900].forEach(t => {
+    svg += `<line x1="${x(t)}" y1="4" x2="${x(t)}" y2="${H - 22}" class="chart-grid"/>`;
+    svg += `<text x="${x(t)}" y="${H - 6}" text-anchor="middle" class="chart-axis">${t}s</text>`;
+  });
+
+  SEGMENTS.forEach((s, i) => {
+    const y = topPad + i * rowH;
+    svg += `<text x="4" y="${y + 20}" class="chart-label">${s.label}</text>`;
+    svg += `<text x="4" y="${y + 36}" class="chart-sub">${s.sub.slice(0, 34)}${s.sub.length > 34 ? "…" : ""}</text>`;
+    // Base bar
+    svg += `<rect x="${left}" y="${y + 8}" width="${x(s.base) - left}" height="16" rx="4" fill="var(--baseline)"/>`;
+    svg += `<text x="${x(s.base) + 6}" y="${y + 20}" class="chart-axis">${s.base}s</text>`;
+    // CAPE bar
+    svg += `<rect x="${left}" y="${y + 28}" width="${x(s.cape) - left}" height="16" rx="4" fill="var(--teal-bright)"/>`;
+    svg += `<text x="${x(s.cape) + 6}" y="${y + 40}" style="fill:var(--teal);font-size:11.5px;font-weight:700">${s.cape}s (-${s.red.toFixed(1)}%)</text>`;
+  });
+
+  svg += `</svg>`;
+  document.getElementById("segmentChart").innerHTML = svg;
+}
+
+/* ---------- 300-SECOND AUDIT TABLE ---------- */
+function renderTable() {
+  const data = getVisiblePairs();
+  const tbody = document.getElementById("auditTableBody");
+  tbody.innerHTML = data.map(p => {
+    const methodBadge = p.is_estimated_base
+      ? `<span class="pill pill-amber">Est. Manual</span>`
+      : `<span class="pill pill-pass">&#10003; Stopwatch</span>`;
+    const provBadge = p.is_v013_reverified
+      ? `<span class="pill pill-teal">&#9733; v0.1.3 Re-Verified</span>`
+      : `<span class="pill pill-neutral">RUN1 Carried Fwd</span>`;
+    const reworkTag = p.cape_rework === "YES" ? ` <span class="pill pill-amber">1 Rework</span>` : "";
+    return `
+      <tr>
+        <td><strong>${p.pair_id}</strong></td>
+        <td><strong>${p.domain_label}</strong><br><span style="font-size:11px;color:var(--ink-muted)">${p.category} · ${p.difficulty}</span></td>
+        <td>${methodBadge}</td>
+        <td class="num">${p.base_s}s</td>
+        <td class="num" style="color:var(--teal);font-weight:700">${p.cape_s}s</td>
+        <td class="num">-${p.saved_s}s</td>
+        <td class="num" style="color:var(--emerald);font-weight:800">-${p.red_pct.toFixed(1)}%</td>
+        <td class="center"><span class="pill pill-pass">&#10003; ${p.base_q}/8 &middot; ${p.cape_q}/8</span>${reworkTag}</td>
+        <td>${provBadge}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function renderAll() {
+  renderBullet();
+  renderWaterfall();
+  renderDumbbell();
+  renderSegment();
+  renderTable();
+}
+
+renderAll();
+</script>
 </body>
 </html>
