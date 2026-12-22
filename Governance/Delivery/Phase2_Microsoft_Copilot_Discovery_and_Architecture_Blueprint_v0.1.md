@@ -22,20 +22,22 @@ Following formal Q4 2026 pilot closure (21 Dec 2026), CAPE remains archived as a
 
 ---
 
-## 2. Inchcape Environment Discovery Checklist *(Hands-On Verification)*
+## 2. Inchcape Environment Discovery Checklist *(Hands-On Verification — Completed 22 Dec 2026)*
 
-Fill this table as each check is confirmed inside your Inchcape Microsoft 365 / Power Platform tenant:
+Verified directly inside Juan José's Inchcape Microsoft 365 & Power Platform tenant:
 
 | Check ID | Discovery Question | Where to Check | Status | Verified Finding (Inchcape Tenant) |
 | :---: | :--- | :--- | :---: | :--- |
-| **`ENV-01`** | Do we have access to **Microsoft Copilot Studio** (`copilotstudio.microsoft.com`)? | Browser (`copilotstudio.microsoft.com`) | `[ ]` | *Pending verification* |
-| **`ENV-02`** | Which **Power Platform environment** (Dev / Sandbox / Default) is approved for DAP AI agents? | Power Platform Admin Center / Environment switcher | `[ ]` | *Pending verification* |
-| **`ENV-03`** | Do DAP members have **Microsoft 365 Copilot** per-user licenses, or only standard M365 + Teams? | M365 Apps / Copilot icon in Teams / IT confirm | `[ ]` | *Pending verification* |
-| **`ENV-04`** | Is **Agent Builder** (Declarative Agents) enabled inside M365 Copilot Chat / SharePoint? | M365 Copilot → *Create an agent* | `[ ]` | *Pending verification* |
-| **`ENV-05`** | Is the **Confluence Cloud Connector** (or **Microsoft Graph Confluence Connector**) allowed by Inchcape DLP? | Copilot Studio → *Add Knowledge* / *Connectors* | `[ ]` | *Pending verification* |
-| **`ENV-06`** | Can we create a **curated SharePoint Document Library** (in a DAP site) as an approved Knowledge source? | SharePoint / Teams Files + Copilot Studio Knowledge | `[ ]` | *Pending verification* |
-| **`ENV-07`** | What is the approval path to **publish an agent to Microsoft Teams** for a DAP security group (or org-wide)? | Copilot Studio → *Channels → Microsoft Teams* / IT Admin | `[ ]` | *Pending verification* |
-| **`ENV-08`** | Are **Generative Orchestration** and **Web Search OFF** (strict internal grounding only) configurable under tenant policy? | Copilot Studio → *Settings → Generative AI* | `[ ]` | *Pending verification* |
+| **`ENV-01`** | Access to **Microsoft Copilot Studio** (`copilotstudio.microsoft.com`)? | Browser (`copilotstudio.microsoft.com`) | `[x]` | **YES** — Modern 2026 Copilot Studio Agent Builder active with **Copilot Credits**, **Solutions**, native **Skills (`Upload` / `Browse`)**, **Tools (`Connectors` + `MCP` + `Workflows`)**, **Connected Agents**, and **Evaluate** tab. |
+| **`ENV-02`** | Which **Power Platform environments** are available? | Environment switcher | `[x]` | **2 environments:** `Inchcape PLC (Upgrade)` (`Default`, shareable with DAP) and `Juan Jose Restrepo Ros...` (`Developer`, personal-only sandbox). |
+| **`ENV-03`** | Do we have **Microsoft 365 Copilot** license (`copilot.cloud.microsoft`)? | M365 Copilot Chat | `[x]` | **YES** — Full M365 Copilot active with **`New agent`**, **`Azure Databricks`**, **`Power Platform Admin`**, **`Rovo`**, and a pinned **`RPA Development Advisor`** agent. *(Still confirm license coverage % across all DAP members.)* |
+| **`ENV-04`** | Is **Agent Builder** enabled in M365 Copilot? | M365 Copilot → *Agents → New agent* | `[x]` | **YES** — Available alongside full Copilot Studio. |
+| **`ENV-05`** | Is **Confluence** available in Copilot Studio? | `Add knowledge` vs. `Tools → Connectors` | `[x]` | **YES via Tools (NOT via Knowledge → Advanced):** `Tools → Connectors → Confluence` exposes 4 read-only actions: **`Get spaces`**, **`Get page content and metadata`**, **`Get pages`**, and **`Get pages within a space`**. *(Pending live Atlassian OAuth test when adding tool.)* |
+| **`ENV-06`** | Are **SharePoint / Upload files / Dataverse / Azure SQL** available as Knowledge? | `Add knowledge → Featured` | `[x]` | **YES** — `Upload file`, `SharePoint`, `OneDrive for Business`, `Dataverse`, and `Azure SQL` all available out of the box. |
+| **`ENV-07`** | What is the approval path to **publish to Microsoft Teams**? | `Publish` / `... → Settings` | `[ ]` | *Pending verification once draft is tested in `Preview` (Settings, Hooks, Download confirmed under `...`).* |
+| **`ENV-08`** | Can **Web Search** and **Memory** be disabled for strict *Trust Before Breadth* grounding? | Right panel (`Knowledge` & `Memory`) | `[x]` | **YES** — Remove `Search all websites ×` under `Knowledge` and keep **`Memory = Off`** (eliminates `PLAT-04` cross-session contamination). |
+
+> **ADR-01 Decision Update (22 Dec 2026):** Because **Copilot Studio** natively supports **uploaded Skills** (directly portable from CAPE `Candidate v0.1.3`), **read-only Confluence Connector Tools** (`Get page content and metadata` + `Get pages within a space`), **SharePoint/File Knowledge fallback**, **Connected Agents** for DAP-wide composition, and **built-in `Evaluate`**, **Option B/C Hybrid in Microsoft Copilot Studio** is selected as the primary Phase 2 PoC architecture. Initial PoC artifacts live in [`Copilot_Studio/v0.1/`](../../Copilot_Studio/v0.1/RPA_Governance_Skill_CopilotStudio_v0.1.md).
 
 ---
 
